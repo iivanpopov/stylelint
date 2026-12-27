@@ -15,7 +15,7 @@ concurrency:
   cancel-in-progress: ${{ github.ref != 'refs/heads/main' }}
 
 env:
-  LEFTHOOK: '0'
+  LEFTHOOK: "0"
 
 jobs:
   check:
@@ -29,16 +29,18 @@ jobs:
       - name: Setup pnpm and Node.js
         uses: pnpm/setup@v3
         with:
-          version: 11.20.0
           runtime: node@26.5.0
-          cache: false
-          require-lockfile: false
+          cache: true
+          require-lockfile: true
 
-      - name: Check formatting
-        run: pnpm exec oxfmt --check
+      - name: Check formatting and lint
+        run: pnpm check
 
-      - name: Run lint
-        run: pnpm lint
+      - name: Check types
+        run: pnpm typecheck
+
+      - name: Run tests
+        run: pnpm test
 
       - name: Build and check package tarball
         run: pnpm build && npm pack --dry-run

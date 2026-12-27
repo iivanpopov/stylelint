@@ -1,46 +1,63 @@
 {
   "name": "@iivanpopov/stylelint",
   "version": "0.0.1",
-  "private": false,
+  "description": "Opinionated shareable Stylelint configuration",
+  "keywords": [
+    "css",
+    "stylelint",
+    "stylelint-config",
+    "stylelint-order",
+    "vite-plus"
+  ],
+  "homepage": "https://github.com/iivanpopov/stylelint#readme",
+  "bugs": {
+    "url": "https://github.com/iivanpopov/stylelint/issues"
+  },
   "license": "ISC",
   "author": "Ivan Popov <iivanpopov@proton.me>",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/iivanpopov/stylelint-config.git"
+    "url": "https://github.com/iivanpopov/stylelint.git"
   },
   "files": [
-    "dist"
+    "dist",
+    "README.md"
   ],
   "type": "module",
+  "sideEffects": false,
   "exports": {
     ".": {
-      "types": "./dist/index.d.mts",
-      "import": "./dist/index.mjs"
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
     }
   },
   "publishConfig": {
     "access": "public"
   },
   "scripts": {
-    "build": "tsdown",
-    "lint": "oxlint",
-    "fmt": "oxfmt",
-    "prepare": "lefthook install",
+    "build": "vp pack",
+    "fmt": "vp fmt",
+    "lint": "vp lint",
+    "check": "vp check",
+    "test": "vp test run",
+    "test:watch": "vp test watch",
+    "typecheck": "tsc --noEmit",
     "prepublishOnly": "pnpm build",
+    "prepare": "lefthook install --reset-hooks-path",
     "changeset": "changeset",
     "release": "changeset publish"
   },
   "devDependencies": {
     "@changesets/changelog-github": "^2.0.1",
     "@changesets/cli": "^3.2.0",
-    "@types/bun": "^1.3.14",
-    "lefthook": "^2.1.10",
-    "oxfmt": "^0.58.0",
-    "oxlint": "^1.73.0",
-    "oxlint-tsgolint": "^0.24.0",
+    "@iivanpopov/lefthook": "^0.1.0",
+    "@iivanpopov/oxfmt": "^0.1.0",
+    "@iivanpopov/oxlint": "^0.1.2",
+    "@types/node": "^26.6.12",
+    "lefthook": "^2.3.3",
     "stylelint": "^16.26.1",
-    "tsdown": "^0.22.5",
-    "typescript": "^7.0.2"
+    "typescript": "^7.1.2",
+    "vite-plus": "1.11.1"
   },
   "peerDependencies": {
     "stylelint": "^16.25.0",
@@ -48,5 +65,6 @@
     "stylelint-config-recommended": "^18.0.0",
     "stylelint-config-standard": "^39.0.1",
     "stylelint-order": "^7.0.0"
-  }
+  },
+  "packageManager": "pnpm@11.20.0"
 }

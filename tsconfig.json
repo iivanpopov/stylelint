@@ -1,12 +1,14 @@
 {
   "compilerOptions": {
     "target": "ESNext",
-    "moduleDetection": "force",
     "module": "ESNext",
     "moduleResolution": "bundler",
-    "types": ["bun"],
-    "verbatimModuleSyntax": true,
+    "strict": true,
+    "noEmit": true,
     "skipLibCheck": true,
-    "noEmit": true
-  }
+    "verbatimModuleSyntax": true,
+    "isolatedModules": true,
+    "types": ["node"]
+  },
+  "include": ["src/**/*.ts", "vite.config.ts"]
 }

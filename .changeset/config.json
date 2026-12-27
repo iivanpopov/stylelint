@@ -3,7 +3,7 @@
   "changelog": [
     "@changesets/changelog-github",
     {
-      "repo": "iivanpopov/stylelint-config"
+      "repo": "iivanpopov/stylelint"
     }
   ],
   "commit": false,
