@@ -1,3 +1,7 @@
-dist
-pnpm-lock.yaml
-node_modules
+node_modules/
+*.tsbuildinfo
+dist/
+.env*
+!*example
+*.local*
+.vite-hooks/
